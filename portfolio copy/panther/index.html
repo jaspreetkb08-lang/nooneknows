@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvel Studios Showcase</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- YouTube Iframe API moved to bottom -->
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <span class="marvel">MARVEL</span> <span class="studios">STUDIOS</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#">Media</a>
+            <a href="#">Downloads</a>
+            <a href="#">The Avengers</a>
+            <a href="#" id="dynamic-about" onclick="openModal()">About Wakanda</a>
+            <a href="#"><i class="fas fa-search"></i> Search</a>
+        </nav>
+    </header>
+
+    <div class="vertical-nav">
+        <div class="dot active" data-index="0"></div>
+        <div class="dot" data-index="1"></div>
+        <div class="dot" data-index="2"></div>
+        <div class="dot" data-index="3"></div>
+    </div>
+
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="modal-flex">
+                <img id="modal-img" src="" alt="About Image">
+                <div>
+                    <h2 id="modal-title"></h2>
+                    <p id="modal-text"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="scroll-container">
+
+        <!-- Section 1: Black Panther -->
+        <section class="movie-section" id="section-0" data-video-id="_Z3QKkl1WyM" data-about="ABOUT WAKANDA"
+            data-modal-title="Wakanda"
+            data-modal-text="Wakanda is an isolationist, technologically advanced African nation. For centuries, it remained isolated from the outside world, presenting itself as a poor, developing country while secretly building a utopian society driven by the rare metal Vibranium."
+            data-modal-img="panther.png">
+            <div class="yt-container">
+                <div id="player-0"></div>
+                <div class="overlay"></div>
+            </div>
+
+            <img src="panther.png" alt="Black Panther" class="character-img"
+                style="right: 5%; bottom: -5%; height: 95%;">
+
+            <div class="content-wrapper">
+                <div class="hero-content">
+                    <h2 class="subtitle">BLACK PANTHER</h2>
+                    <h1 class="title">WAKANDA<br>FOREVER</h1>
+                    <p class="description">
+                        Queen Ramonda, Shuri, M'Baku, Okoye and the Dora Milaje fight to protect their nation from
+                        intervening world powers in the wake of King T'Challa's death.
+                    </p>
+                </div>
+
+                <div class="bottom-section">
+                    <div class="trailer-box">
+                        <div class="trailer-image">
+                            <img src="https://img.youtube.com/vi/_Z3QKkl1WyM/maxresdefault.jpg" alt="Trailer Thumbnail">
+                            <a href="https://www.youtube.com/watch?v=_Z3QKkl1WyM" target="_blank" class="play-btn">
+                                <i class="fas fa-play"></i> PLAY TRAILER
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="review-box">
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="review-text">
+                            "A beautiful, poignant tribute to Chadwick Boseman that expands the world of Wakanda in
+                            breathtaking ways."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Thor Ragnarok -->
+        <section class="movie-section" id="section-1" data-video-id="ue80QwXMRHg" data-about="ABOUT ASGARD"
+            data-modal-title="Asgard"
+            data-modal-text="Asgard is a small, planetary body that serves as the home of the Asgardians, a race of extraterrestrials recognized by humans as the gods of Norse mythology. It is ruled by Odin, and later Thor."
+            data-modal-img="thor.png">
+            <div class="yt-container">
+                <div id="player-1"></div>
+                <div class="overlay"></div>
+            </div>
+
+            <img src="thor.png" alt="Thor" class="character-img" style="right: 5%; bottom: -5%; height: 90%;">
+
+            <div class="content-wrapper">
+                <div class="hero-content">
+                    <h2 class="subtitle">THOR: RAGNAROK</h2>
+                    <h1 class="title">GOD OF<br>THUNDER</h1>
+                    <p class="description">
+                        Imprisoned on the other side of the universe, the mighty Thor finds himself in a deadly
+                        gladiatorial contest that pits him against the Hulk, his former ally and fellow Avenger.
+                    </p>
+                </div>
+
+                <div class="bottom-section">
+                    <div class="trailer-box">
+                        <div class="trailer-image">
+                            <img src="https://img.youtube.com/vi/ue80QwXMRHg/maxresdefault.jpg" alt="Trailer Thumbnail">
+                            <a href="https://www.youtube.com/watch?v=ue80QwXMRHg" target="_blank" class="play-btn">
+                                <i class="fas fa-play"></i> PLAY TRAILER
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="review-box">
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="review-text">
+                            "A colorful, cosmic adventure that reinvents the God of Thunder with hilarious and thrilling
+                            results."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Avengers Endgame -->
+        <section class="movie-section" id="section-2" data-video-id="TcMBFSGVi1c" data-about="ABOUT THE INFINITY STONES"
+            data-modal-title="The Infinity Stones"
+            data-modal-text="The Infinity Stones are six immensely powerful gem-like objects tied to different aspects of the universe. When combined, they give the user absolute control over the universe."
+            data-modal-img="https://upload.wikimedia.org/wikipedia/en/0/0d/Avengers_Endgame_poster.jpg">
+            <div class="yt-container">
+                <div id="player-2"></div>
+                <div class="overlay"></div>
+            </div>
+
+
+
+
+            <div class="content-wrapper">
+                <div class="hero-content">
+                    <h2 class="subtitle">THE AVENGERS</h2>
+                    <h1 class="title">ENDGAME</h1>
+                    <p class="description">
+                        After the devastating events of Infinity War, the remaining Avengers assemble once more in order
+                        to reverse Thanos' actions and restore balance to the universe.
+                    </p>
+                </div>
+
+                <div class="bottom-section">
+                    <div class="trailer-box">
+                        <div class="trailer-image">
+                            <img src="https://img.youtube.com/vi/TcMBFSGVi1c/maxresdefault.jpg" alt="Trailer Thumbnail">
+                            <a href="https://www.youtube.com/watch?v=TcMBFSGVi1c" target="_blank" class="play-btn">
+                                <i class="fas fa-play"></i> PLAY TRAILER
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="review-box">
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="review-text">
+                            "An epic, emotionally resonant conclusion to the Infinity Saga that delivers on every
+                            promise."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Loki -->
+        <section class="movie-section" id="section-3" data-video-id="G4JuopziR3Q" data-about="ABOUT THE TVA"
+            data-modal-title="Time Variance Authority"
+            data-modal-text="The Time Variance Authority (TVA) is a bureaucratic organization created by He Who Remains to preserve the Sacred Timeline and prevent the emergence of alternate realities that could lead to a Multiversal War."
+            data-modal-img="https://upload.wikimedia.org/wikipedia/en/3/36/Loki_season_2_poster.jpg">
+            <div class="yt-container">
+                <div id="player-3"></div>
+                <div class="overlay"></div>
+            </div>
+
+            <img src="https://freepngimg.com/thumb/loki/21437-9-loki.png" alt="Loki" class="character-img"
+                style="right: -5%; bottom: -10%; height: 110%;">
+
+            <div class="content-wrapper">
+                <div class="hero-content">
+                    <h2 class="subtitle">DISNEY+ ORIGINAL</h2>
+                    <h1 class="title">LOKI</h1>
+                    <p class="description">
+                        The mercurial villain Loki resumes his role as the God of Mischief in a new series that takes
+                        place after the events of Avengers: Endgame.
+                    </p>
+                </div>
+
+                <div class="bottom-section">
+                    <div class="trailer-box">
+                        <div class="trailer-image">
+                            <img src="https://img.youtube.com/vi/G4JuopziR3Q/maxresdefault.jpg" alt="Trailer Thumbnail">
+                            <a href="https://www.youtube.com/watch?v=G4JuopziR3Q" target="_blank" class="play-btn">
+                                <i class="fas fa-play"></i> PLAY TRAILER
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="review-box">
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="review-text">
+                            "A wildly inventive, visually stunning journey through time and space with Marvel's best
+                            anti-hero."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <button id="muteToggle" class="mute-btn" aria-label="Toggle Mute">
+        <i class="fas fa-volume-mute"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

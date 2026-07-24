@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier | The Sculptural Tote — A Study in Craftsmanship</title>
+  <meta name="description" content="Hand-finished structured leather, sculpted metallic hardware, and an obsession with construction. Discover the Atelier Tote — a statement piece designed to be carried and seen.">
+
+  <!-- Google Fonts: Inter + Playfair Display for editorial luxury -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-brand">Atelier</div>
+      <div class="loader-bar-track">
+        <div class="loader-bar" id="loaderBar"></div>
+      </div>
+      <div class="loader-label" id="loaderLabel">Loading experience…</div>
+    </div>
+  </div>
+
+  <!-- Ultra-minimal glassmorphism navbar -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <span class="brand-word">Atelier</span>
+        <span class="brand-dot">·</span>
+        <span class="brand-sub">Paris</span>
+      </div>
+      <div class="nav-links">
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#craftsmanship" class="nav-link">Craftsmanship</a>
+        <a href="#materials" class="nav-link">Materials</a>
+        <a href="#hardware" class="nav-link">Hardware</a>
+        <a href="#buy" class="nav-link">Buy</a>
+      </div>
+      <div class="nav-cta">
+        <button class="btn-nav-cta" id="navCtaBtn">Explore the Bag</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Progress Bar -->
+  <div class="scroll-progress-track">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Main Scrollytelling Container -->
+  <main class="scroll-container" id="scrollContainer">
+
+    <!-- Sticky Viewport: Canvas + Ambient FX -->
+    <div class="sticky-viewport">
+      <!-- Ambient radial glow — gold tone for luxury -->
+      <div class="ambient-glow" id="ambientGlow"></div>
+      <!-- Vignette overlay -->
+      <div class="vignette"></div>
+      <!-- The Image-Sequence Canvas -->
+      <canvas id="bagCanvas"></canvas>
+      <!-- Grain overlay for film-like texture -->
+      <div class="grain-overlay"></div>
+    </div>
+
+    <!-- ============================================
+         SCROLL-DRIVEN COPY LAYERS
+    ============================================ -->
+    <div class="copy-layers" id="copyLayers">
+
+      <!-- HERO (0–15%) -->
+      <div class="copy-block center-block" id="heroBlock"
+           data-start="0" data-end="0.14">
+        <div class="eyebrow-tag" id="heroEyebrow">The Sculptural Tote</div>
+        <h1 class="headline hero-headline" id="heroHeadline">
+          Crafted to be carried.<br>
+          <em>Designed to be seen.</em>
+        </h1>
+        <p class="body-copy hero-body" id="heroBody">
+          A statement of form, function, and timeless elegance.
+        </p>
+        <div class="hero-scroll-hint" id="heroScrollHint">
+          <span>Scroll to explore</span>
+          <div class="scroll-chevron"></div>
+        </div>
+      </div>
+
+      <!-- CRAFTSMANSHIP REVEAL (15–40%) -->
+      <div class="copy-block left-block" id="craftBlock"
+           data-start="0.15" data-end="0.39">
+        <div class="eyebrow-tag">Craftsmanship</div>
+        <h2 class="headline" id="craftHeadline">Precision in<br>every detail.</h2>
+        <p class="body-copy" id="craftBody1">
+          Hand-finished leather, sculpted structure,<br>
+          and refined construction.
+        </p>
+        <p class="body-copy secondary" id="craftBody2">
+          Every element shaped with intention.
+        </p>
+        <div class="detail-pills">
+          <span class="pill">Full-grain leather</span>
+          <span class="pill">Saddle-stitched</span>
+          <span class="pill">Vegetable-tanned</span>
+        </div>
+      </div>
+
+      <!-- STRUCTURE & MATERIALS (40–65%) -->
+      <div class="copy-block right-block" id="materialsBlock"
+           data-start="0.40" data-end="0.64">
+        <div class="eyebrow-tag">Materials</div>
+        <h2 class="headline" id="materialsHeadline">Built from<br>the inside out.</h2>
+        <p class="body-copy" id="materialsBody1">
+          Layered construction for durability and form.
+        </p>
+        <p class="body-copy secondary" id="materialsBody2">
+          Soft interiors meet a structured exterior.
+        </p>
+        <div class="spec-list">
+          <div class="spec-item">
+            <span class="spec-label">Outer</span>
+            <span class="spec-value">Full-Grain Calf Leather</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Lining</span>
+            <span class="spec-value">Suede Microfibre</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Structure</span>
+            <span class="spec-value">Rigid Cotton Canvas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- HARDWARE & DESIGN (65–85%) -->
+      <div class="copy-block center-block hardware-block" id="hardwareBlock"
+           data-start="0.65" data-end="0.84">
+        <div class="eyebrow-tag">Hardware</div>
+        <h2 class="headline hardware-headline" id="hardwareHeadline">Sculptural hardware,<br><em>redefined.</em></h2>
+        <p class="body-copy" id="hardwareBody1">
+          A signature handle crafted as a statement piece.
+        </p>
+        <p class="body-copy secondary" id="hardwareBody2">
+          Fluid form meets precision engineering.
+        </p>
+        <div class="gold-divider"></div>
+        <p class="fine-print">18k gold-plated brass · Hand-polished finish · Lifetime guarantee</p>
+      </div>
+
+      <!-- REASSEMBLY + CTA (85–100%) -->
+      <div class="copy-block center-block cta-block" id="ctaBlock"
+           data-start="0.85" data-end="1.0">
+        <div class="eyebrow-tag gold-tag">The Collection</div>
+        <h2 class="headline cta-headline" id="ctaHeadline">
+          Carry confidence.
+        </h2>
+        <p class="body-copy cta-body" id="ctaBody">
+          Where craftsmanship meets modern elegance.
+        </p>
+        <div class="cta-group" id="ctaGroup">
+          <button class="btn-primary" id="discoverBtn">Discover the Collection</button>
+          <a href="#overview" class="btn-secondary" id="detailsBtn">View Details</a>
+        </div>
+        <div class="cta-footnote">Free worldwide shipping · 30-day returns</div>
+      </div>
+
+    </div>
+    <!-- /copy-layers -->
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

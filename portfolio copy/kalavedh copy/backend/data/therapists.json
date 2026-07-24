@@ -1,0 +1,19 @@
+[
+  {
+    "id": "b4c193f1-2442-4ad4-8560-ec045e827344",
+    "createdAt": "2026-07-24T17:23:21.222Z",
+    "name": "art Art Therapy Studio",
+    "role": "Expressive Art Therapist & Somatic Practitioner",
+    "specialty": [
+      "Anxiety & Stress",
+      "Trauma Integration",
+      "Inner Child Discovery",
+      "Grief Expression"
+    ],
+    "vibe": "Warm, Calming & Deeply Creative",
+    "location": "Delhi / Online",
+    "rating": 4.9,
+    "about": "Welcome to my creative space. I am the founder and resident art therapist of art. I blend sensory feedback, watercolor dynamics, somatic movement, and clay sculpting to help you explore and express feelings that go beyond spoken language.",
+    "image": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=200"
+  }
+]

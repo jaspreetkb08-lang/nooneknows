@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apparition // Invisibility Cloak HUD</title>
+  
+  <!-- Google Fonts for a futuristic cyber/HUD style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  
+  <style>
+    /* CSS VARIABLES: Colors and Themes */
+    :root {
+      --bg-color: #05060b;
+      --panel-bg: rgba(10, 12, 22, 0.6);
+      --panel-border: rgba(0, 240, 255, 0.25);
+      --accent-cyan: #00f0ff;
+      --accent-magenta: #bd00ff;
+      --accent-green: #00ff66;
+      --accent-amber: #ffaa00;
+      --text-main: #f0f3ff;
+      --text-muted: #8a9fc4;
+      --glow-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+      --magenta-glow: 0 0 15px rgba(189, 0, 255, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-color);
+      font-family: 'Inter', sans-serif;
+      color: var(--text-main);
+    }
+
+    /* FULLSCREEN CANVAS & VIDEO */
+    #canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+    }
+
+    /* Hidden video element used to feed frames to MediaPipe and Canvas */
+    #webcam {
+      display: none;
+    }
+
+    /* SCI-FI INTERFACE OVERLAYS (HUD) */
+    .hud-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+    }
+
+    /* Make interactive elements inside HUD clickable */
+    .interactive {
+      pointer-events: auto;
+    }
+
+    /* GLASSMORPHIC CONTAINER CLASS */
+    .glass-panel {
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+    }
+
+    /* TOP BAR: HUD HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 16px 24px;
+    }
+
+    .title-area h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #fff 0%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .title-area p {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .system-status {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .indicator-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-green);
+      box-shadow: 0 0 8px var(--accent-green);
+    }
+
+    .indicator-dot.pulse {
+      animation: status-pulse 1.5s infinite;
+    }
+
+    .indicator-dot.inactive {
+      background-color: var(--accent-amber);
+      box-shadow: 0 0 8px var(--accent-amber);
+    }
+
+    /* MIDDLE CONTENT AREA: SIDE PANELS */
+    .hud-main-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-grow: 1;
+      margin: 20px 0;
+      width: 100%;
+    }
+
+    /* SIDE PANEL LEFT: TELEMETRY & STATS */
+    .telemetry-panel {
+      width: 260px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+      padding-bottom: 6px;
+      margin-bottom: 4px;
+    }
+
+    .telemetry-item {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.85rem;
+    }
+
+    .telemetry-label {
+      color: var(--text-muted);
+    }
+
+    .telemetry-val {
+      font-weight: 600;
+    }
+
+    .telemetry-val.highlight {
+      color: var(--accent-cyan);
+      text-shadow: var(--glow-shadow);
+    }
+
+    .telemetry-val.magenta {
+      color: var(--accent-magenta);
+      text-shadow: var(--magenta-glow);
+    }
+
+    .telemetry-val.amber {
+      color: var(--accent-amber);
+      text-shadow: 0 0 8px rgba(255, 170, 0, 0.5);
+    }
+
+    /* SIDE PANEL RIGHT: CONTROL SETTINGS */
+    .settings-panel {
+      width: 260px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-main);
+    }
+
+    /* CUSTOM SWITCH / CHECKBOX */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 22px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: .3s;
+      border-radius: 22px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 14px;
+      width: 14px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: rgba(0, 240, 255, 0.2);
+      border-color: var(--accent-cyan);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(22px);
+      background-color: var(--accent-cyan);
+      box-shadow: var(--glow-shadow);
+    }
+
+    /* SLIDER CONTROLS (FEATHER AND SMOOTHING) */
+    .slider-group {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+    }
+
+    .slider-label-row span:last-child {
+      color: var(--accent-cyan);
+      font-family: 'Share Tech Mono', monospace;
+      font-weight: bold;
+    }
+
+    .hud-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.15);
+      outline: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .hud-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      cursor: pointer;
+      box-shadow: var(--glow-shadow);
+      transition: transform 0.1s;
+    }
+
+    .hud-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.3);
+    }
+
+    /* HUD BOTTOM BAR: CORE ACTION BUTTONS */
+    footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      gap: 12px;
+    }
+
+    .instructions-card {
+      max-width: 500px;
+      padding: 12px 20px;
+      font-size: 0.8rem;
+      text-align: center;
+      color: var(--text-muted);
+      line-height: 1.4;
+      border: 1px solid rgba(0, 240, 255, 0.1);
+      background: rgba(5, 7, 15, 0.8);
+    }
+
+    .instructions-card strong {
+      color: var(--accent-cyan);
+    }
+
+    .btn-container {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    /* PRIMARY HUB BUTTON */
+    .hud-btn {
+      position: relative;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.15) 0%, rgba(189, 0, 255, 0.15) 100%);
+      border: 1px solid var(--accent-cyan);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 30px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: var(--glow-shadow), inset 0 0 10px rgba(0, 240, 255, 0.2);
+    }
+
+    .hud-btn::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+      z-index: -1;
+      opacity: 0.3;
+      transition: opacity 0.3s;
+    }
+
+    .hud-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.6), inset 0 0 15px rgba(0, 240, 255, 0.4);
+      border-color: #fff;
+    }
+
+    .hud-btn:hover::before {
+      opacity: 0.8;
+    }
+
+    .hud-btn:active {
+      transform: translateY(1px);
+    }
+
+    .hud-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    /* FULLSCREEN COUNTDOWN OVERLAY */
+    #countdown-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(5, 6, 11, 0.8);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    #countdown-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .countdown-number {
+      font-family: 'Outfit', sans-serif;
+      font-size: 8rem;
+      font-weight: 800;
+      color: var(--accent-amber);
+      text-shadow: 0 0 40px rgba(255, 170, 0, 0.6);
+      transform: scale(0.5);
+      opacity: 0;
+      transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .countdown-number.show {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .countdown-tip {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1.2rem;
+      color: #fff;
+      margin-top: 20px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: text-pulse 1.2s infinite;
+      text-align: center;
+      max-width: 400px;
+    }
+
+    /* CAMERA FLASH SHUTTER SCREEN EFFECT */
+    #flash-effect {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #fff;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #flash-effect.flash {
+      animation: camera-flash 0.6s ease-out;
+    }
+
+    /* LOADING SCREEN */
+    #loader {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-color);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease-in-out;
+    }
+
+    .loader-ring {
+      width: 80px;
+      height: 80px;
+      border: 4px solid rgba(0, 240, 255, 0.1);
+      border-top-color: var(--accent-cyan);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      box-shadow: var(--glow-shadow);
+      margin-bottom: 24px;
+    }
+
+    .loader-text {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 1rem;
+      letter-spacing: 3px;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .loader-subtext {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 320px;
+      line-height: 1.4;
+    }
+
+    /* SCANLINE EFFECT OVERLAY */
+    .scanlines {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.25) 50%
+      );
+      background-size: 100% 4px;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    /* ANIMATIONS */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes status-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(0, 255, 102, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(0, 255, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 255, 102, 0); }
+    }
+
+    @keyframes text-pulse {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+
+    @keyframes camera-flash {
+      0% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hidden webcam source tag -->
+  <video id="webcam" autoplay playsinline muted></video>
+
+  <!-- Fullscreen Main Canvas -->
+  <canvas id="canvas"></canvas>
+
+  <!-- Cyber Scanlines overlay for tech look -->
+  <div class="scanlines"></div>
+
+  <!-- Loading State Panel -->
+  <div id="loader">
+    <div class="loader-ring"></div>
+    <div class="loader-text" id="loader-status">Initializing System...</div>
+    <div class="loader-subtext" id="loader-details">Loading core WASM vision trackers and starting camera stream...</div>
+  </div>
+
+  <!-- Fullscreen Countdown Screen -->
+  <div id="countdown-overlay">
+    <div class="countdown-number" id="countdown-number">3</div>
+    <div class="countdown-tip" id="countdown-message">STEP OUT OF CAMERA VIEW</div>
+  </div>
+
+  <!-- Flash White Overlay for Snapshots -->
+  <div id="flash-effect"></div>
+
+  <!-- HUD Interface Panel -->
+  <div class="hud-overlay">
+    
+    <!-- HEADER: App Title and Online Status -->
+    <header class="glass-panel interactive">
+      <div class="title-area">
+        <h1>Apparition // Cloaking Device</h1>
+        <p>Quantum camouflage simulation v1.0</p>
+      </div>
+      <div class="system-status">
+        <div class="status-indicator">
+          <div class="indicator-dot pulse" id="system-dot"></div>
+          <span id="system-status-text">INITIALIZING</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN BODY: Floating Panels left & right -->
+    <div class="hud-main-content">
+      
+      <!-- Telemetry Info Card (Left) -->
+      <div class="telemetry-panel glass-panel interactive">
+        <div class="panel-section-title">Telemetry Stream</div>
+        <div class="telemetry-item">
+          <span class="telemetry-label">Active Cloak:</span>
+          <span class="telemetry-val" id="telemetry-cloak">OFF</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-label">Tracked Hands:</span>
+          <span class="telemetry-val" id="telemetry-hands">0 / 2</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-label">Performance FPS:</span>
+          <span class="telemetry-val highlight" id="telemetry-fps">0</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-label">Background Ref:</span>
+          <span class="telemetry-val" id="telemetry-bg">MISSING</span>
+        </div>
+      </div>
+
+      <!-- Controls Panel (Right) -->
+      <div class="settings-panel glass-panel interactive">
+        <div class="panel-section-title">HUD Controls</div>
+        
+        <div class="control-group">
+          <span>Show Tracking Grid</span>
+          <label class="switch">
+            <input type="checkbox" id="toggle-grid" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="control-group">
+          <span>Glowing Borders</span>
+          <label class="switch">
+            <input type="checkbox" id="toggle-borders" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="control-group">
+          <span>Audio Ticks</span>
+          <label class="switch">
+            <input type="checkbox" id="toggle-audio" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <!-- NEW: Dynamic Feathering Blur Slider -->
+        <div class="control-group slider-group">
+          <div class="slider-label-row">
+            <span>Cloak Feathering</span>
+            <span id="val-feather">12px</span>
+          </div>
+          <input type="range" id="input-feather" min="0" max="30" value="12" class="hud-slider">
+        </div>
+
+        <!-- NEW: Dynamic Smoothing EMA Strength Slider (Defaults to highly stable 4/10) -->
+        <div class="control-group slider-group">
+          <div class="slider-label-row">
+            <span>Motion Smoothing</span>
+            <span id="val-smooth">4/10</span>
+          </div>
+          <input type="range" id="input-smooth" min="1" max="10" value="4" class="hud-slider">
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FOOTER: Core instructions and Re-take button -->
+    <footer class="interactive">
+      <div class="instructions-card glass-panel">
+        Raise <strong>both hands</strong> in camera view. The cloak activates inside the quadrilateral window formed by your <strong>index finger tips</strong> and <strong>thumbs</strong>.
+      </div>
+      
+      <div class="btn-container">
+        <button class="hud-btn" id="btn-retake">
+          <!-- Camera SVG Icon -->
+          <svg viewBox="0 0 24 24">
+            <path d="M4 4h3l2-2h6l2 2h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2m8 3a5 5 0 0 0-5 5 5 5 0 0 0 5 5 5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 2a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3z"/>
+          </svg>
+          Re-Capture Room
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Offscreen Canvas for Storing Background Frame -->
+  <canvas id="bg-canvas" style="display: none;"></canvas>
+
+  <!-- CORE LOGIC: Loading MediaPipe and Running Cam loop -->
+  <script type="module">
+    // Load FilesetResolver & HandLandmarker from the jsDelivr ES-Module CDN
+    import { FilesetResolver, HandLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.8/vision_bundle.mjs";
+
+    // Grab elements from the DOM
+    const video = document.getElementById("webcam");
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const bgCanvas = document.getElementById("bg-canvas");
+    const bgCtx = bgCanvas.getContext("2d");
+
+    // Offscreen canvas used to perform feathered alpha compositing
+    const cloakCanvas = document.createElement("canvas");
+    const cloakCtx = cloakCanvas.getContext("2d");
+
+    // NEW: Offscreen downsampled canvas used to run MediaPipe HandLandmarker inference.
+    // Downsampling the source frame (e.g. to 480px width) reduces computation time from 30ms to ~3ms,
+    // keeping the browser render thread fully responsive (60+ FPS).
+    const detectCanvas = document.createElement("canvas");
+    const detectCtx = detectCanvas.getContext("2d");
+
+    // UI elements
+    const loader = document.getElementById("loader");
+    const loaderStatus = document.getElementById("loader-status");
+    const loaderDetails = document.getElementById("loader-details");
+    const systemDot = document.getElementById("system-dot");
+    const systemStatusText = document.getElementById("system-status-text");
+    const countdownOverlay = document.getElementById("countdown-overlay");
+    const countdownNum = document.getElementById("countdown-number");
+    const flashEffect = document.getElementById("flash-effect");
+    const btnRetake = document.getElementById("btn-retake");
+
+    // Telemetry items
+    const telCloak = document.getElementById("telemetry-cloak");
+    const telHands = document.getElementById("telemetry-hands");
+    const telFps = document.getElementById("telemetry-fps");
+    const telBg = document.getElementById("telemetry-bg");
+
+    // Setting toggles and inputs
+    const toggleGrid = document.getElementById("toggle-grid");
+    const toggleBorders = document.getElementById("toggle-borders");
+    const toggleAudio = document.getElementById("toggle-audio");
+    const inputFeather = document.getElementById("input-feather");
+    const valFeather = document.getElementById("val-feather");
+    const inputSmooth = document.getElementById("input-smooth");
+    const valSmooth = document.getElementById("val-smooth");
+
+    // Event listeners to handle real-time slider value readouts
+    inputFeather.addEventListener("input", () => {
+      valFeather.innerText = `${inputFeather.value}px`;
+    });
+    inputSmooth.addEventListener("input", () => {
+      valSmooth.innerText = `${inputSmooth.value}/10`;
+    });
+
+    // Hand Landmark Connections for HUD visualizer drawing
+    const HAND_CONNECTIONS = [
+      [0, 1], [1, 2], [2, 3], [3, 4], // Thumb
+      [0, 5], [5, 6], [6, 7], [7, 8], // Index
+      [5, 9], [9, 10], [10, 11], [11, 12], // Middle
+      [9, 13], [13, 14], [14, 15], [15, 16], // Ring
+      [13, 17], [17, 18], [18, 19], [19, 20], // Pinky
+      [0, 17] // Palm Base
+    ];
+
+    // Global application state variables
+    let handLandmarker = null;
+    let hasBackgroundSnapshot = false;
+    let isCountingDown = false;
+    let lastVideoTime = -1;
+    let frameCount = 0;
+    let fps = 0;
+    let lastFpsTime = performance.now();
+    let audioContext = null;
+
+    // Asynchronous AI status and results storage
+    let latestHandResults = null;
+    let isProcessing = false; // Guard to prevent overlapping inference threads blocking the queue
+
+    // Smoothed historical coordinates and tracking lost frame safety check
+    let smoothedPoints = null; // Stored as array of 4 coordinates {x, y}
+    let lostTrackingFrames = 0; // Counts frames without 2 hands. Resets smoothing if above 10.
+
+    // Initialize Web Audio Context on-demand (complies with browser security rules)
+    function getAudioContext() {
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioContext.state === "suspended") {
+        audioContext.resume();
+      }
+      return audioContext;
+    }
+
+    // Play a retro synth tone for countdown or capture confirmation
+    function playBeep(frequency, duration, type = "sine") {
+      if (!toggleAudio.checked) return;
+      try {
+        const audioCtx = getAudioContext();
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+        
+        gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        console.error("Audio beep failed:", e);
+      }
+    }
+
+    // Synthesize a white-noise shutter click sound (Web Audio API)
+    function playShutterSound() {
+      if (!toggleAudio.checked) return;
+      try {
+        const audioCtx = getAudioContext();
+        const bufferSize = audioCtx.sampleRate * 0.15; // ~150ms
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        
+        // Populate buffer with noise
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+
+        const noiseNode = audioCtx.createBufferSource();
+        noiseNode.buffer = buffer;
+
+        // Bandpass filter to make it sound like a mechanical click
+        const filterNode = audioCtx.createBiquadFilter();
+        filterNode.type = "bandpass";
+        filterNode.frequency.setValueAtTime(1200, audioCtx.currentTime);
+        filterNode.Q.setValueAtTime(1.5, audioCtx.currentTime);
+
+        const gainNode = audioCtx.createGain();
+        gainNode.gain.setValueAtTime(0.4, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+
+        noiseNode.connect(filterNode);
+        filterNode.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        noiseNode.start();
+      } catch (e) {
+        console.error("Audio click failed:", e);
+      }
+    }
+
+    // Synchronize canvas sizes to window width/height
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      
+      // Keep offscreen feathered canvas matching the size of the screen
+      cloakCanvas.width = canvas.width;
+      cloakCanvas.height = canvas.height;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    // Start Webcam Stream (getUserMedia)
+    async function startCamera() {
+      loaderStatus.innerText = "Accessing Camera...";
+      loaderDetails.innerText = "Requesting webcam permissions from browser...";
+      
+      try {
+        const constraints = {
+          video: {
+            width: { ideal: 1280 },
+            height: { ideal: 720 },
+            facingMode: "user" // Request front/selfie camera if available
+          },
+          audio: false
+        };
+        const stream = await navigator.mediaDevices.getUserMedia(constraints);
+        video.srcObject = stream;
+        
+        // Wait for video details to load
+        await new Promise((resolve) => {
+          video.onloadedmetadata = () => {
+            resolve();
+          };
+        });
+        
+        video.play();
+        console.log(`Webcam started: ${video.videoWidth}x${video.videoHeight}`);
+      } catch (err) {
+        loaderStatus.innerText = "Camera Access Failed";
+        loaderDetails.innerHTML = `Error: ${err.message}<br><br>Please check permissions and refresh. Ensure you are running on localhost or an HTTPS secure origin.`;
+        throw err;
+      }
+    }
+
+    // Load HandLandmarker Vision AI Engine
+    async function loadModel() {
+      loaderStatus.innerText = "Loading AI Network...";
+      loaderDetails.innerText = "Downloading Google MediaPipe HandLandmarker neural network model from CDN...";
+      
+      try {
+        // Load WebAssembly runtime
+        const vision = await FilesetResolver.forVisionTasks(
+          "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.8/wasm"
+        );
+        
+        // Initialize Landmarker task
+        // We lower the detection thresholds slightly (0.4) to maintain smooth tracking during fast movements/blur
+        handLandmarker = await HandLandmarker.createFromOptions(vision, {
+          baseOptions: {
+            modelAssetPath: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+            delegate: "GPU" // Enforce GPU processing for optimal web frame rate
+          },
+          runningMode: "VIDEO",
+          numHands: 2,
+          minHandDetectionConfidence: 0.4,
+          minHandPresenceConfidence: 0.4,
+          minTrackingConfidence: 0.4
+        });
+        console.log("MediaPipe HandLandmarker model loaded");
+      } catch (err) {
+        loaderStatus.innerText = "AI Initialization Failed";
+        loaderDetails.innerText = `Could not load vision assets. Details: ${err.message}`;
+        throw err;
+      }
+    }
+
+    // Capture single snapshot frame from the camera to serve as background cloak texture
+    function captureBackground() {
+      if (video.videoWidth === 0 || video.videoHeight === 0) return;
+      
+      // Configure offscreen canvas to match camera size
+      bgCanvas.width = video.videoWidth;
+      bgCanvas.height = video.videoHeight;
+      
+      // Capture the current camera frame (raw/unmirrored, since we apply mirror transform on canvas drawing)
+      bgCtx.drawImage(video, 0, 0, bgCanvas.width, bgCanvas.height);
+      hasBackgroundSnapshot = true;
+      
+      // Update HUD telemetry readings
+      telBg.innerText = "STORED";
+      telBg.style.color = "var(--accent-green)";
+      
+      // Trigger flash visual overlay and sound feedback
+      triggerFlash();
+      playShutterSound();
+    }
+
+    // Screen flash animation overlay for background capture
+    function triggerFlash() {
+      flashEffect.classList.remove("flash");
+      void flashEffect.offsetWidth; // Force CSS reflow
+      flashEffect.classList.add("flash");
+    }
+
+    // Countdown orchestrator for auto-capture / re-capture triggers
+    function runBackgroundCaptureCountdown() {
+      if (isCountingDown) return;
+      isCountingDown = true;
+      
+      // Display the fullscreen countdown dialog
+      countdownOverlay.classList.add("active");
+      
+      let count = 3;
+      countdownNum.innerText = count;
+      countdownNum.classList.add("show");
+      playBeep(440, 0.1, "sine"); // Initial alert beep
+
+      const interval = setInterval(() => {
+        count--;
+        if (count > 0) {
+          countdownNum.innerText = count;
+          playBeep(440, 0.1, "sine"); // Tick beep
+        } else if (count === 0) {
+          countdownNum.innerText = "GO";
+          playBeep(880, 0.25, "triangle"); // Capture sound
+        } else {
+          // End of countdown sequence
+          clearInterval(interval);
+          countdownNum.classList.remove("show");
+          countdownOverlay.classList.remove("active");
+          
+          // Capture background snapshot
+          captureBackground();
+          isCountingDown = false;
+        }
+      }, 1000);
+    }
+
+    // Setup retake button listener
+    btnRetake.addEventListener("click", () => {
+      // Trigger user interaction logic for audio context activation
+      getAudioContext();
+      runBackgroundCaptureCountdown();
+    });
+
+    // Helper: Draw connections and dots on tracked joints
+    function drawSkeleton(landmarks) {
+      ctx.strokeStyle = "rgba(0, 240, 255, 0.35)";
+      ctx.lineWidth = 2.5;
+
+      // Render lines connecting bones
+      for (const conn of HAND_CONNECTIONS) {
+        const p1 = landmarks[conn[0]];
+        const p2 = landmarks[conn[1]];
+        if (p1 && p2) {
+          ctx.beginPath();
+          ctx.moveTo(p1.canvasX, p1.canvasY);
+          ctx.lineTo(p2.canvasX, p2.canvasY);
+          ctx.stroke();
+        }
+      }
+
+      // Render circular dots on skeletal joints
+      ctx.fillStyle = "rgba(0, 240, 255, 0.85)";
+      for (const lm of landmarks) {
+        ctx.beginPath();
+        ctx.arc(lm.canvasX, lm.canvasY, 4.5, 0, 2 * Math.PI);
+        ctx.fill();
+        
+        // Add a subtle glowing ring around index and thumb tips
+        if (lm.index === 4 || lm.index === 8) {
+          ctx.strokeStyle = "rgba(0, 240, 255, 0.85)";
+          ctx.beginPath();
+          ctx.arc(lm.canvasX, lm.canvasY, 8, 0, 2 * Math.PI);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Main animation processing frame loop (Runs at full browser refresh rate: 60/120 FPS)
+    function animate() {
+      // Keep performance frames counter ticking
+      frameCount++;
+      const now = performance.now();
+      if (now - lastFpsTime >= 1000) {
+        fps = Math.round((frameCount * 1000) / (now - lastFpsTime));
+        telFps.innerText = fps;
+        frameCount = 0;
+        lastFpsTime = now;
+      }
+
+      // Execute frame operations if camera data is loaded and ready
+      if (video.readyState >= 2) {
+        const videoWidth = video.videoWidth;
+        const videoHeight = video.videoHeight;
+        const videoRatio = videoWidth / videoHeight;
+
+        // Safety: If the camera initialized at a low resolution and switched to a high resolution,
+        // sync the size of our background canvas to match the current stream size.
+        if (hasBackgroundSnapshot && (bgCanvas.width !== videoWidth || bgCanvas.height !== videoHeight)) {
+          console.log(`Adjusting background canvas size from ${bgCanvas.width}x${bgCanvas.height} to ${videoWidth}x${videoHeight}`);
+          
+          const tempCanvas = document.createElement("canvas");
+          tempCanvas.width = bgCanvas.width;
+          tempCanvas.height = bgCanvas.height;
+          tempCanvas.getContext("2d").drawImage(bgCanvas, 0, 0);
+
+          bgCanvas.width = videoWidth;
+          bgCanvas.height = videoHeight;
+          bgCtx.drawImage(tempCanvas, 0, 0, tempCanvas.width, tempCanvas.height, 0, 0, videoWidth, videoHeight);
+        }
+
+        // Keep canvas size synchronized
+        if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
+          resizeCanvas();
+        }
+
+        // Apply scaleX(-1) mirror translation to main canvas context
+        ctx.save();
+        ctx.scale(-1, 1);
+        ctx.translate(-canvas.width, 0);
+
+        // Compute aspect-ratio "cover" mapping coordinates (same for video and background snapshot)
+        const screenRatio = canvas.width / canvas.height;
+        let drawWidth, drawHeight, drawX, drawY;
+
+        if (videoRatio > screenRatio) {
+          drawHeight = canvas.height;
+          drawWidth = canvas.height * videoRatio;
+          drawX = (canvas.width - drawWidth) / 2;
+          drawY = 0;
+        } else {
+          drawWidth = canvas.width;
+          drawHeight = canvas.width / videoRatio;
+          drawX = 0;
+          drawY = (canvas.height - drawHeight) / 2;
+        }
+
+        // Draw webcam stream onto canvas (mirrored)
+        ctx.drawImage(video, drawX, drawY, drawWidth, drawHeight);
+
+        // ASYNCHRONOUS AI INFERENCE SCHEDULER:
+        // We offload the synchronous detectForVideo operation to a macrotask queue using setTimeout.
+        // We also run the detection on a downsampled 480px offscreen canvas.
+        // This keeps the render loop running at a flawless 60/120 FPS.
+        if (handLandmarker && !isProcessing && video.currentTime !== lastVideoTime) {
+          isProcessing = true;
+          lastVideoTime = video.currentTime;
+
+          setTimeout(() => {
+            try {
+              // Scale the camera frame onto our small offscreen canvas, maintaining aspect ratio
+              const targetDetectWidth = 480;
+              const targetDetectHeight = Math.round(targetDetectWidth / videoRatio);
+              if (detectCanvas.width !== targetDetectWidth || detectCanvas.height !== targetDetectHeight) {
+                detectCanvas.width = targetDetectWidth;
+                detectCanvas.height = targetDetectHeight;
+              }
+              detectCtx.drawImage(video, 0, 0, detectCanvas.width, detectCanvas.height);
+
+              // Perform hand-joint landmark detection on the smaller image
+              const results = handLandmarker.detectForVideo(detectCanvas, performance.now());
+              latestHandResults = results;
+            } catch (err) {
+              console.error("AI Thread error:", err);
+            } finally {
+              isProcessing = false;
+            }
+          }, 0);
+        }
+
+        // PROCESS TRACKING & RENDER CLOAK:
+        // Runs inside the high-rate rendering loop. If we have coordinates, we apply the EMA smoothing
+        // step on every screen frame towards the latest AI target points, ensuring fluid transitions.
+        if (latestHandResults) {
+          const handCount = latestHandResults.landmarks.length;
+
+          // Update HUD indicators with detected hands count
+          telHands.innerText = `${handCount} / 2`;
+          if (handCount === 2) {
+            telHands.style.color = "var(--accent-cyan)";
+          } else {
+            telHands.style.color = "var(--text-main)";
+          }
+
+          if (handCount >= 2) {
+            // Retrieve hand data structures (take the first two hands)
+            const hand0 = latestHandResults.landmarks[0];
+            const hand1 = latestHandResults.landmarks[1];
+
+            // Helper to translate hand landmark normalized coordinates to canvas scale coordinates
+            const convertCoords = (lm, index) => ({
+              canvasX: drawX + lm.x * drawWidth,
+              canvasY: drawY + lm.y * drawHeight,
+              index: index
+            });
+
+            // Extract Index Tip (8) and Thumb Tip (4) coordinates for Hand A & B
+            const p1 = convertCoords(hand0[4], 4); // Hand A Thumb
+            const p2 = convertCoords(hand0[8], 8); // Hand A Index
+            const p3 = convertCoords(hand1[4], 4); // Hand B Thumb
+            const p4 = convertCoords(hand1[8], 8); // Hand B Index
+
+            // Build array of raw polygon boundary coordinates
+            const newPoints = [p1, p2, p3, p4];
+
+            // COORDINATES SMOOTHING LOOP (EMA + Distance Minimization)
+            let cloakPoints;
+            if (!smoothedPoints) {
+              // Initialize coordinates on first frame of detection
+              smoothedPoints = newPoints.map(p => ({ x: p.canvasX, y: p.canvasY }));
+              cloakPoints = newPoints;
+            } else {
+              // All 24 possible permutations to map 4 points
+              const permIndices = [
+                [0,1,2,3], [0,1,3,2], [0,2,1,3], [0,2,3,1], [0,3,1,2], [0,3,2,1],
+                [1,0,2,3], [1,0,3,2], [1,2,0,3], [1,2,3,0], [1,3,0,2], [1,3,2,0],
+                [2,0,1,3], [2,0,3,1], [2,1,0,3], [2,1,3,0], [2,3,0,1], [2,3,1,0],
+                [3,0,1,2], [3,0,2,1], [3,1,0,2], [3,1,2,0], [3,2,0,1], [3,2,1,0]
+              ];
+
+              let bestPerm = permIndices[0];
+              let minDistanceSq = Infinity;
+
+              // Find permutation that minimizes least-squares distance sum
+              for (const perm of permIndices) {
+                let distSq = 0;
+                for (let i = 0; i < 4; i++) {
+                  const dx = newPoints[perm[i]].canvasX - smoothedPoints[i].x;
+                  const dy = newPoints[perm[i]].canvasY - smoothedPoints[i].y;
+                  distSq += dx * dx + dy * dy;
+                }
+                if (distSq < minDistanceSq) {
+                  minDistanceSq = distSq;
+                  bestPerm = perm;
+                }
+              }
+
+              // Apply Exponential Moving Average (EMA) to matched coordinates based on HUD slider.
+              // Slider values (1 to 10) map to logarithmic responsive factor scale.
+              const emaFactor = Math.max(0.03, Math.pow(parseInt(inputSmooth.value) / 10, 2));
+              for (let i = 0; i < 4; i++) {
+                const matchedNew = newPoints[bestPerm[i]];
+                smoothedPoints[i].x += emaFactor * (matchedNew.canvasX - smoothedPoints[i].x);
+                smoothedPoints[i].y += emaFactor * (matchedNew.canvasY - smoothedPoints[i].y);
+              }
+
+              // Create a localized clone of coordinates for sorting and rendering
+              cloakPoints = smoothedPoints.map(p => ({ canvasX: p.x, canvasY: p.y }));
+            }
+
+            // Reset lost tracking counter since hands are detected
+            lostTrackingFrames = 0;
+
+            // Calculate bounding centroid coordinate of the quad to sort points clockwise.
+            // This prevents overlapping lines or twisted polygon shapes.
+            const cx = cloakPoints.reduce((sum, p) => sum + p.canvasX, 0) / 4;
+            const cy = cloakPoints.reduce((sum, p) => sum + p.canvasY, 0) / 4;
+            cloakPoints.sort((a, b) => Math.atan2(a.canvasY - cy, a.canvasX - cx) - Math.atan2(b.canvasY - cy, b.canvasX - cx));
+
+            // Apply background cloaking texture if snapshot has been captured
+            if (hasBackgroundSnapshot) {
+              // 1. FEATHERED CLIPPING VIA OFFSCREEN COMPOSITION
+              cloakCtx.clearRect(0, 0, cloakCanvas.width, cloakCanvas.height);
+              
+              // Draw static room background snapshot (unmirrored)
+              cloakCtx.drawImage(bgCanvas, drawX, drawY, drawWidth, drawHeight);
+
+              // Apply feathered clipping mask
+              cloakCtx.save();
+              cloakCtx.globalCompositeOperation = "destination-in";
+              
+              const featherVal = parseInt(inputFeather.value);
+              if (featherVal > 0) {
+                cloakCtx.filter = `blur(${featherVal}px)`;
+              } else {
+                cloakCtx.filter = "none";
+              }
+              cloakCtx.fillStyle = "white";
+
+              cloakCtx.beginPath();
+              cloakCtx.moveTo(cloakPoints[0].canvasX, cloakPoints[0].canvasY);
+              for (let i = 1; i < 4; i++) {
+                cloakCtx.lineTo(cloakPoints[i].canvasX, cloakPoints[i].canvasY);
+              }
+              cloakCtx.closePath();
+              cloakCtx.fill();
+
+              cloakCtx.restore();
+
+              // Draw the completed feathered offscreen cloak canvas onto the main canvas (which mirrors it)
+              ctx.drawImage(cloakCanvas, 0, 0);
+
+              // 2. GLOWING NEON BORDER
+              if (toggleBorders.checked) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(cloakPoints[0].canvasX, cloakPoints[0].canvasY);
+                for (let i = 1; i < 4; i++) {
+                  ctx.lineTo(cloakPoints[i].canvasX, cloakPoints[i].canvasY);
+                }
+                ctx.closePath();
+                
+                // Neon glow aesthetics
+                ctx.strokeStyle = "var(--accent-magenta)";
+                ctx.lineWidth = 4;
+                ctx.shadowColor = "var(--accent-magenta)";
+                ctx.shadowBlur = 18;
+                ctx.stroke();
+                ctx.restore();
+              }
+
+              // Update Cloak Telemetry indicator
+              telCloak.innerText = "ACTIVE";
+              telCloak.style.color = "var(--accent-magenta)";
+              telCloak.style.textShadow = "var(--magenta-glow)";
+            }
+          } else {
+            // Dropouts handling: increment lost tracking counter
+            lostTrackingFrames++;
+            
+            // FLICKER PREVENTER: Buffer and hold the cloak at the last known stable coordinates during short dropouts
+            if (smoothedPoints && lostTrackingFrames <= 6 && hasBackgroundSnapshot) {
+              const cloakPoints = smoothedPoints.map(p => ({ canvasX: p.x, canvasY: p.y }));
+              
+              // Sort coordinates clockwise for mask stability
+              const cx = cloakPoints.reduce((sum, p) => sum + p.canvasX, 0) / 4;
+              const cy = cloakPoints.reduce((sum, p) => sum + p.canvasY, 0) / 4;
+              cloakPoints.sort((a, b) => Math.atan2(a.canvasY - cy, a.canvasX - cx) - Math.atan2(b.canvasY - cy, b.canvasX - cx));
+
+              // Draw holding/buffered cloak
+              cloakCtx.clearRect(0, 0, cloakCanvas.width, cloakCanvas.height);
+              cloakCtx.drawImage(bgCanvas, drawX, drawY, drawWidth, drawHeight);
+
+              cloakCtx.save();
+              cloakCtx.globalCompositeOperation = "destination-in";
+              const featherVal = parseInt(inputFeather.value);
+              if (featherVal > 0) {
+                cloakCtx.filter = `blur(${featherVal}px)`;
+              } else {
+                cloakCtx.filter = "none";
+              }
+              cloakCtx.fillStyle = "white";
+
+              cloakCtx.beginPath();
+              cloakCtx.moveTo(cloakPoints[0].canvasX, cloakPoints[0].canvasY);
+              for (let i = 1; i < 4; i++) {
+                cloakCtx.lineTo(cloakPoints[i].canvasX, cloakPoints[i].canvasY);
+              }
+              cloakCtx.closePath();
+              cloakCtx.fill();
+              cloakCtx.restore();
+
+              ctx.drawImage(cloakCanvas, 0, 0);
+
+              if (toggleBorders.checked) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(cloakPoints[0].canvasX, cloakPoints[0].canvasY);
+                for (let i = 1; i < 4; i++) {
+                  ctx.lineTo(cloakPoints[i].canvasX, cloakPoints[i].canvasY);
+                }
+                ctx.closePath();
+                ctx.strokeStyle = "var(--accent-magenta)";
+                ctx.lineWidth = 4;
+                ctx.shadowColor = "var(--accent-magenta)";
+                ctx.shadowBlur = 18;
+                ctx.stroke();
+                ctx.restore();
+              }
+
+              // Update telemetry to show holding state
+              telCloak.innerText = "HOLDING";
+              telCloak.style.color = "var(--accent-amber)";
+              telCloak.style.textShadow = "0 0 10px rgba(255, 170, 0, 0.5)";
+            } else {
+              // If lost for more than 6 frames, we treat it as hands actually put down, and disable the cloak.
+              if (lostTrackingFrames > 10) {
+                smoothedPoints = null;
+              }
+              telCloak.innerText = "OFF";
+              telCloak.style.color = "var(--text-main)";
+              telCloak.style.textShadow = "none";
+            }
+          }
+
+          // Optional HUD: Render tracking skeleton nodes onto screen
+          if (toggleGrid.checked) {
+            for (let h = 0; h < handCount; h++) {
+              const translatedHand = latestHandResults.landmarks[h].map((lm, idx) => ({
+                canvasX: drawX + lm.x * drawWidth,
+                canvasY: drawY + lm.y * drawHeight,
+                index: idx
+              }));
+              drawSkeleton(translatedHand);
+            }
+          }
+        }
+
+        ctx.restore(); // Restore unmirrored transformations
+      }
+
+      // Loop frame animation request
+      requestAnimationFrame(animate);
+    }
+
+    // App Initialization Routine
+    async function init() {
+      try {
+        // Step 1: Request and configure camera access
+        await startCamera();
+        
+        // Step 2: Load HandLandmarker assets
+        await loadModel();
+
+        // Remove loading state elements
+        loader.style.opacity = "0";
+        setTimeout(() => {
+          loader.style.display = "none";
+        }, 800);
+
+        // Update main HUD system online indicators
+        systemDot.classList.remove("inactive");
+        systemDot.classList.add("pulse");
+        systemStatusText.innerText = "ONLINE";
+        systemStatusText.style.color = "var(--accent-cyan)";
+
+        // Step 3: Trigger room capture countdown (to allow user to step away)
+        runBackgroundCaptureCountdown();
+
+        // Step 4: Run frame processing loop
+        animate();
+      } catch (err) {
+        console.error("Initialization sequence failed:", err);
+      }
+    }
+
+    // Trigger App launch sequence on page load
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>

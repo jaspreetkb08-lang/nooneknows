@@ -1,0 +1,48 @@
+/* Reset & Core Styling */
+html {
+    scroll-behavior: smooth;
+    box-sizing: border-box;
+}
+
+body {
+    overflow-y: scroll;
+}
+
+/* Hide default scrollbar but still allow scroll (Tailwind no-scrollbar alternative) */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+/* Canvas styling */
+#bottle-canvas {
+    will-change: transform;
+}
+
+/* Dynamic Gradients & Styling variables */
+:root {
+    --theme-color: #FFB74D;
+}
+
+/* Frosted glass effect for checklist card */
+.backdrop-blur-md {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Dynamic smooth transformations */
+.transform {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Transition colors */
+.transition-colors {
+    transition: color 0.5s ease, background-color 0.5s ease, border-color 0.5s ease;
+}
+
+.transition-all {
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}

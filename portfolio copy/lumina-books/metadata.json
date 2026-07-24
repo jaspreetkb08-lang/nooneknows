@@ -1,0 +1,8 @@
+{
+  "name": "Lumina Books",
+  "description": "A smart book discovery platform powered by Gemini. Discover your next read, find books by favorite authors like Ana Huang, check reviews, and locate copies at nearby libraries.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": []
+}

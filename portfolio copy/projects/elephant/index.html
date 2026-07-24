@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page Concept</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body>
+    <div class="site-wrapper">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-left">
+                <div class="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+            <div class="nav-center">
+                <div class="logo"></div>
+            </div>
+            <div class="nav-right">
+                <button class="all-episodes">ALL EPISODES</button>
+                <span class="lang">EN</span>
+                <div class="audio-icon">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Slides Container -->
+        <main class="slider-container">
+            <!-- Background Elements -->
+            <div class="ground-texture"></div>
+
+            <div class="sun-container">
+                <div class="dark-circle"></div>
+                <div class="orange-sun"></div>
+                <div class="play-btn">
+                    <div class="play-triangle"></div>
+                </div>
+            </div>
+
+            <!-- Slide 1: Elephant -->
+            <div class="slide active" id="slide-0" data-sun-color="#fe8519" data-dark-color="#251f15">
+                <div class="content-left">
+                    <h1 class="slide-title">The<br>elephant<br>queen</h1>
+                    <p class="slide-desc">African elephants are the largest land animals on Earth. They are slightly
+                        larger than their Asian cousins and can be...</p>
+                </div>
+                <div class="animal-container">
+                    <img src="elephant.png" alt="Elephant" class="animal-img">
+                </div>
+                <div class="content-right">
+                    <div class="location">An African elephant<br>at Indianapolis Zoo in Indiana.</div>
+                    <div class="slide-number"><strong>1</strong> <span class="total-slides">5</span></div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Bird -->
+            <div class="slide" id="slide-1" data-sun-color="#00b4d8" data-dark-color="#03045e">
+                <div class="content-left">
+                    <h1 class="slide-title">A master<br>fisher</h1>
+                    <p class="slide-desc">Kingfishers are small unmistakable bright blue and orange birds of slow moving
+                        or still water. They fly rapidly...</p>
+                </div>
+                <div class="animal-container">
+                    <img src="bird.png" alt="Kingfisher" class="animal-img">
+                </div>
+                <div class="content-right">
+                    <div class="location">A Kingfisher spotting<br>its prey in the river.</div>
+                    <div class="slide-number"><strong>2</strong> <span class="total-slides">5</span></div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Deer -->
+            <div class="slide" id="slide-2" data-sun-color="#40916c" data-dark-color="#081c15">
+                <div class="content-left">
+                    <h1 class="slide-title">The<br>wild deer</h1>
+                    <p class="slide-desc">Deer are the only animals that have antlers. They are highly adaptable and can
+                        be found in a variety of ecosystems...</p>
+                </div>
+                <div class="animal-container">
+                    <img src="deer.png" alt="Deer" class="animal-img">
+                </div>
+                <div class="content-right">
+                    <div class="location">A wild deer watching<br>something in the distance.</div>
+                    <div class="slide-number"><strong>3</strong> <span class="total-slides">5</span></div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Lion -->
+            <div class="slide" id="slide-3" data-sun-color="#ffaa00" data-dark-color="#332200">
+                <div class="content-left">
+                    <h1 class="slide-title">The<br>lion king</h1>
+                    <p class="slide-desc">Lions are the second largest big cat species in the world, known for their
+                        majestic manes and social behavior in prides...</p>
+                </div>
+                <div class="animal-container">
+                    <img src="lion.png" alt="Lion" class="animal-img">
+                </div>
+                <div class="content-right">
+                    <div class="location">A male lion surveying<br>his territory in the savanna.</div>
+                    <div class="slide-number"><strong>4</strong> <span class="total-slides">5</span></div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Rhino -->
+            <div class="slide" id="slide-4" data-sun-color="#9d0208" data-dark-color="#370617">
+                <div class="content-left">
+                    <h1 class="slide-title">The<br>great rhino</h1>
+                    <p class="slide-desc">Rhinoceroses are massive, prehistoric-looking mammals known for their iconic
+                        horns and thick protective skin...</p>
+                </div>
+                <div class="animal-container">
+                    <img src="rhino.png" alt="Rhino" class="animal-img">
+                </div>
+                <div class="content-right">
+                    <div class="location">A solitary rhinoceros<br>wandering the plains.</div>
+                    <div class="slide-number"><strong>5</strong> <span class="total-slides">5</span></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="socials">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                </svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z">
+                    </path>
+                    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                </svg>
+            </div>
+            <div class="legal">
+                TERMS & CONDITIONS &nbsp;|&nbsp; PRIVACY &nbsp;|&nbsp; COOKIES
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

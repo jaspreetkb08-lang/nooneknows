@@ -1,0 +1,318 @@
+:root {
+    --bg-color: #121212;
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+    --sun-color: #fe8519;
+    --dark-circle: #251f15;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+.site-wrapper {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navigation */
+.navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.hamburger {
+    width: 30px;
+    height: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+}
+.hamburger span {
+    display: block;
+    height: 2px;
+    background-color: var(--text-main);
+    width: 100%;
+    transition: 0.3s;
+}
+.hamburger span:nth-child(2) {
+    width: 70%;
+}
+
+.logo {
+    width: 20px;
+    height: 20px;
+    border: 3px solid #ffcc00; /* Yellow square logo */
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.all-episodes {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--text-main);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.all-episodes:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.lang {
+    opacity: 0.8;
+}
+
+.audio-icon {
+    display: flex;
+    gap: 3px;
+    align-items: flex-end;
+    height: 14px;
+}
+.audio-icon span {
+    width: 2px;
+    background: var(--text-main);
+    display: block;
+}
+.audio-icon span:nth-child(1) { height: 8px; }
+.audio-icon span:nth-child(2) { height: 14px; }
+.audio-icon span:nth-child(3) { height: 10px; }
+.audio-icon span:nth-child(4) { height: 6px; }
+
+/* Slider Container */
+.slider-container {
+    flex: 1;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+/* Background Elements */
+.ground-texture {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 25vh;
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 20%, rgba(0,0,0,0.6) 80%, transparent);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.sun-container {
+    position: absolute;
+    bottom: 25vh; /* Matches ground-texture height to form horizon */
+    left: 0;
+    width: 100vw;
+    display: flex;
+    align-items: flex-end; /* Align to the horizon */
+    justify-content: center;
+    z-index: 0;
+}
+
+.dark-circle {
+    position: absolute;
+    width: 80vh;
+    height: 40vh;
+    background-color: var(--dark-circle);
+    border-radius: 40vh 40vh 0 0;
+    bottom: 0;
+}
+
+.orange-sun {
+    position: relative;
+    width: 45vh;
+    height: 22.5vh;
+    background: var(--sun-color);
+    border-radius: 22.5vh 22.5vh 0 0;
+    box-shadow: 0 -20px 100px rgba(254, 133, 25, 0.4);
+    z-index: 2;
+    transform-origin: bottom center;
+}
+
+.play-btn {
+    position: absolute;
+    bottom: calc(11.25vh - 30px); /* Centers vertically within the 22.5vh semi-circle */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 5;
+}
+.play-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+.play-triangle {
+    width: 0;
+    height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-left: 12px solid #ffffff;
+    margin-left: 4px;
+}
+
+/* Slides */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10%;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 10;
+}
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.content-left {
+    flex: 1;
+    max-width: 350px;
+    z-index: 20;
+}
+.slide-title {
+    font-family: var(--font-heading);
+    font-size: 5rem;
+    line-height: 1;
+    font-weight: 400;
+    margin-bottom: 30px;
+    letter-spacing: -1px;
+}
+.slide-desc {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.animal-container {
+    position: absolute;
+    bottom: 2vh;
+    right: 15%;
+    height: 75vh;
+    width: 50vw;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 15;
+    pointer-events: none;
+}
+
+/* We will use mix-blend-mode if the images have backgrounds, 
+   but it's better if they are transparent PNGs. */
+.animal-img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(-20px 20px 30px rgba(0,0,0,0.6));
+    will-change: transform, opacity;
+}
+
+.content-right {
+    flex: 1;
+    max-width: 250px;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 20px;
+    z-index: 20;
+}
+.location {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+.slide-number {
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.slide-number strong {
+    font-weight: 500;
+}
+.slide-number span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Footer */
+.footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+.socials {
+    display: flex;
+    gap: 20px;
+    color: var(--text-muted);
+}
+.socials svg {
+    cursor: pointer;
+    transition: 0.3s;
+}
+.socials svg:hover {
+    color: var(--text-main);
+}
+.legal {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}

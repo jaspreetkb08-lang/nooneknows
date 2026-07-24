@@ -1,0 +1,72 @@
+[
+  {
+    "id": "9ccb4da4-201f-4891-b441-e230854eca04",
+    "createdAt": "2026-07-24T17:23:21.221Z",
+    "title": "Watercolor & Mindfulness",
+    "description": "Explore water dynamics and fluid pigments. Lead by art, we practice releasing control by focusing on the flow of water and pigments.",
+    "type": "Virtual",
+    "venue": "Online Room (Zoom)",
+    "price": 1200,
+    "duration": "60 mins",
+    "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&q=80&w=800",
+    "vibe": "Flow, Calm, Release",
+    "date": "Every Tuesday & Friday",
+    "time": "17:00 - 18:00"
+  },
+  {
+    "id": "dca12b57-7eee-4230-9eb5-48d5783b7852",
+    "createdAt": "2026-07-24T17:23:21.221Z",
+    "title": "Clay Sculpting & Somatic Release",
+    "description": "Hands-on sculpting with organic clay. Connect with physical sensations in your hands to ground your nervous system, guided by art.",
+    "type": "In-Person",
+    "venue": "The Clay Pot Cafe",
+    "price": 2000,
+    "duration": "90 mins",
+    "image": "https://images.unsplash.com/photo-1565192647048-f997eed8799e?auto=format&fit=crop&q=80&w=800",
+    "vibe": "Grounded, Earthy, Tactile",
+    "date": "Saturday, June 13",
+    "time": "11:00 - 12:30"
+  },
+  {
+    "id": "d4941f48-663a-4af6-8e17-da265ffb59ce",
+    "createdAt": "2026-07-24T17:23:21.222Z",
+    "title": "Charcoal Shadows & Light",
+    "description": "Draw deep contrasts using soft willow charcoal and erasers. A therapeutic session with art to externalize and process complex emotions.",
+    "type": "In-Person",
+    "venue": "National Gallery of Modern Art",
+    "price": 2200,
+    "duration": "120 mins",
+    "image": "https://images.unsplash.com/photo-1579783928621-7a13d66a6211?auto=format&fit=crop&q=80&w=800",
+    "vibe": "Deep, Expressive, Restorative",
+    "date": "Sunday, June 14",
+    "time": "15:00 - 17:00"
+  },
+  {
+    "id": "48a7442d-a7e2-4e0e-9d19-56d9ea07d854",
+    "createdAt": "2026-07-24T17:23:21.222Z",
+    "title": "Collage of Memories",
+    "description": "Bring old photographs, textiles, and clippings. Piece together stories into a visual autobiography under shaded trees with art.",
+    "type": "In-Person",
+    "venue": "The Heritage Garden",
+    "price": 1800,
+    "duration": "90 mins",
+    "image": "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&q=80&w=800",
+    "vibe": "Nostalgic, Tactile, Creative",
+    "date": "Saturday, June 20",
+    "time": "16:00 - 17:30"
+  },
+  {
+    "id": "4fc1f5cb-45c7-4f13-9b74-6cccfebffa9d",
+    "createdAt": "2026-07-24T17:23:21.222Z",
+    "title": "Abstract Canvas Expression",
+    "description": "A large canvas, acrylic paints, spatulas, and sponges. Paint raw emotion using color theory guided by art.",
+    "type": "In-Person",
+    "venue": "National Gallery of Modern Art",
+    "price": 2500,
+    "duration": "120 mins",
+    "image": "https://images.unsplash.com/photo-1501876725168-00c445821c9e?auto=format&fit=crop&q=80&w=800",
+    "vibe": "Cathartic, Energetic, Bold",
+    "date": "Sunday, June 21",
+    "time": "11:00 - 13:00"
+  }
+]

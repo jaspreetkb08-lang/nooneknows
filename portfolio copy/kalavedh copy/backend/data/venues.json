@@ -1,0 +1,56 @@
+[
+  {
+    "id": "c3709326-735d-4373-bf29-b75b88b77975",
+    "createdAt": "2026-07-24T17:23:21.219Z",
+    "name": "The Clay Pot Cafe",
+    "description": "A cozy community cafe filled with the aroma of roasted coffee and wet clay. art hosts physical wheel throwing and clay sessions here.",
+    "type": "Cafe",
+    "address": "12, Siri Fort Road, Delhi",
+    "image": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=800",
+    "vibe": "Warm, Earthy, and Inviting",
+    "sessions": [
+      "Clay Sculpting & Somatic Release"
+    ]
+  },
+  {
+    "id": "94b7e10d-20c7-4f3f-a197-08b134ca64b4",
+    "createdAt": "2026-07-24T17:23:21.219Z",
+    "name": "National Gallery of Modern Art",
+    "description": "A spacious, quiet, white-walled sanctuary. art hosts deep-focus sketching, mindfulness looking, and charcoal classes here.",
+    "type": "Museum",
+    "address": "Jaipur House, India Gate, Delhi",
+    "image": "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&q=80&w=800",
+    "vibe": "Spacious, Reflective, and Quiet",
+    "sessions": [
+      "Charcoal Shadows & Light",
+      "Abstract Canvas Expression"
+    ]
+  },
+  {
+    "id": "b931537f-1448-4507-a1f5-0997e02f14f2",
+    "createdAt": "2026-07-24T17:23:21.220Z",
+    "name": "The Heritage Garden",
+    "description": "An open-air haven surrounded by ancient carved pillars and lush green lawns. art outdoor watercolor events take place here.",
+    "type": "Museum",
+    "address": "National Crafts Museum, Pragati Maidan, Delhi",
+    "image": "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&q=80&w=800",
+    "vibe": "Serene, Natural, and Open",
+    "sessions": [
+      "Collage of Memories",
+      "Watercolor & Mindfulness"
+    ]
+  },
+  {
+    "id": "bb2af397-6195-4046-81e0-5b3599675470",
+    "createdAt": "2026-07-24T17:23:21.220Z",
+    "name": "Zen Brew Cafe",
+    "description": "Soft lighting, bamboo screens, and custom herbal tea selections. art hosts small, intimate self-reflection groups here.",
+    "type": "Cafe",
+    "address": "Hauz Khas Village, Delhi",
+    "image": "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&q=80&w=800",
+    "vibe": "Cozy, Calming, and Harmonious",
+    "sessions": [
+      "Watercolor & Mindfulness"
+    ]
+  }
+]

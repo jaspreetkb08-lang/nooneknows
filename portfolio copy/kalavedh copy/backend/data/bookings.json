@@ -1,0 +1,24 @@
+[
+  {
+    "id": "7dfddf54-c33f-4756-acc4-bde5db9d888e",
+    "createdAt": "2026-06-09T17:14:16.226Z",
+    "sessionTitle": "1-on-1 Art Therapy: Anxiety & Stress",
+    "sessionType": "1-on-1",
+    "venue": "Online Room (Zoom)",
+    "date": "Wed, Jun 10",
+    "time": "11:30 AM",
+    "price": 75,
+    "status": "Upcoming"
+  },
+  {
+    "id": "32d98da6-0e09-4ca7-894d-4eb6e5bc6f56",
+    "createdAt": "2026-06-09T17:19:57.655Z",
+    "sessionTitle": "1-on-1 Art Therapy: Inner Child Discovery",
+    "sessionType": "1-on-1",
+    "venue": "Online Room (Zoom)",
+    "date": "Wed, Jun 10",
+    "time": "04:30 PM",
+    "price": 75,
+    "status": "Upcoming"
+  }
+]
